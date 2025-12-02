@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="examen.ModificarContacto"
+             Title="Editar Contacto">
+
+    <VerticalStackLayout Margin="30" Spacing="10">
+        <Label Text="Nombre:" TextColor="White"/>
+        <Entry x:Name="TxtNombre" Margin="0,0,0,15"/>
+
+        <Label Text="Teléfono:" TextColor="White"/>
+        <Entry x:Name="TxtTelefono" Keyboard="Telephone" Margin="0,0,0,15"/>
+
+        <Label Text="Correo (No editable):" TextColor="White"/>
+        <Label x:Name="LblEmailDisplay" TextColor="Gray" FontSize="18" Margin="0,0,0,25"/>
+
+        <Button Text="Actualizar Datos" 
+                Clicked="BtnActualizar_Click" 
+                BackgroundColor="#9880e0" 
+                TextColor="Black"
+                HorizontalOptions="Center" 
+                WidthRequest="200"/>
+    </VerticalStackLayout>
+</ContentPage>

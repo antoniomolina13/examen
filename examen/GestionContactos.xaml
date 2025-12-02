@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="examen.GestionContactos"
+             Title="Gestion de Contactos">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nuevo +" Clicked="ClickAñadir"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="15">
+
+        <Label Grid.Row="0" Text="Listado de Contactos" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" TextColor="White" Margin="0,0,0,15"/>
+
+        <ListView Grid.Row="1" 
+                  x:Name="ListaContactos"
+                  SelectionMode="Single"
+                  ItemTapped="AlTocarContacto"
+                  SeparatorVisibility="None"
+                  HasUnevenRows="True">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Border Stroke="Black" StrokeThickness="1" Margin="0,5" Padding="10" BackgroundColor="Black">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="5"/>
+                            </Border.StrokeShape>
+                            <StackLayout>
+                                <Label Text="{Binding nombre}" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                <Label Text="{Binding telefono}" TextColor="White" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Text="{Binding email}" TextColor="Cyan" FontSize="14" HorizontalOptions="Center"/>
+                            </StackLayout>
+                        </Border>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <HorizontalStackLayout Grid.Row="2" Spacing="15" HorizontalOptions="Center" Margin="0,15">
+            <Button Text="Editar" Clicked="ClickModificar" BackgroundColor="#9880e0" TextColor="Black" WidthRequest="120"/>
+            <Button Text="Eliminar" Clicked="ClickBorrar" BackgroundColor="#9880e0" TextColor="Black" WidthRequest="120"/>
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

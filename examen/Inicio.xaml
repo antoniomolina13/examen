@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="examen.Inicio"
+             x:Name="PaginaFondo"
+             BackgroundColor="#ADD8E6" 
+             Title="Inicio">
+    <StackLayout Padding="25" Spacing="30">
+        <Label Text="Bienvenido a tu Agenda"
+               FontSize="32"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="#333333"/>
+
+        <Label Text="Personaliza el fondo:" 
+               HorizontalOptions="Center"
+               TextColor="Black"/>
+		
+		<Label Text="(Selecciona un color)" 
+               HorizontalOptions="Center"
+               TextColor="Black"
+			   FontAttributes="Italic"/>
+
+        <Picker x:Name="SelectorColor"
+                TextColor="Black"
+				FontAttributes="Bold"
+                BackgroundColor="White"
+                SelectedIndexChanged="AlCambiarColor">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Blue</x:String>
+                    <x:String>Red</x:String>
+                    <x:String>Green</x:String>
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+    </StackLayout>
+
+</ContentPage>
